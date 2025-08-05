@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPK MAN 6 JAKARTA | Paslon 2 - COLLABORATION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --space: #0a0a15;
+            --neon-blue: #00f2ff;
+            --neon-purple: #b400ff;
+            --neon-pink: #ff00c8;
+            --glow: 0 0 15px;
+            --header-height: 80px;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--space);
+            color: white;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Cosmic Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--neon-purple), var(--neon-blue));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 30px rgba(180, 0, 255, 0.6);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .logo i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .header-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 8vw, 4rem);
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: var(--glow) rgba(0, 242, 255, 0.5);
+            animation: pulse 2s infinite alternate;
+        }
+
+        .typewriter {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            border-right: 3px solid var(--neon-blue);
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 0 auto;
+            max-width: fit-content;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            z-index: 100;
+            background: rgba(10, 10, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            gap: 1rem;
+            max-width: 1200px;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            color: var(--neon-blue);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), transparent);
+        }
+
+        /* Candidates Section */
+        .candidates {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .candidate-card {
+            width: 100%;
+            max-width: 350px;
+            background: rgba(20, 20, 40, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 40px rgba(0, 242, 255, 0.3);
+            border-color: var(--neon-blue);
+        }
+
+        .candidate-image {
+            width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .candidate-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.7));
+        }
+
+        .candidate-info {
+            padding: 2rem;
+        }
+
+        .candidate-name {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .candidate-position {
+            color: var(--neon-blue);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .candidate-class {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(0, 242, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--neon-blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-link:hover {
+            background: var(--neon-blue);
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 0 15px var(--neon-blue);
+            border-color: transparent;
+        }
+
+        /* Program Section */
+        .programs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .program-card {
+            background: rgba(20, 20, 40, 0.6);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border-left: 3px solid var(--neon-blue);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 242, 255, 0.2);
+            border-color: var(--neon-blue);
+        }
+
+        .program-number {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.05);
+        }
+
+        .program-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--neon-blue);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            border-radius: 10px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        /* Vision Mission Section */
+        .vision-mission {
+            background: rgba(10, 10, 30, 0.7);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .vision-mission::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--neon-purple), var(--neon-blue));
+        }
+
+        .vision-box, .mission-box {
+            margin-bottom: 2rem;
+        }
+
+        .vision-box h3, .mission-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--neon-blue);
+        }
+
+        .mission-list {
+            list-style-type: none;
+        }
+
+        .mission-list li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .mission-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--neon-blue);
+            font-size: 1.2rem;
+        }
+
+        /* Slogan Section */
+        .slogan {
+            text-align: center;
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slogan h2 {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px rgba(180, 0, 255, 0.7);
+            animation: pulse 2s infinite alternate;
+        }
+
+        .slogan p {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .slogan p::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--neon-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(5, 5, 15, 0.9);
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            border-top: 1px solid rgba(0, 242, 255, 0.2);
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .footer-text {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.7;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--neon-blue);
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .copyright {
+            opacity: 0.5;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 30px rgba(180, 0, 255, 0.8);
+            }
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--neon-blue) }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 20, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            transform: translateY(-150%);
+            transition: transform 0.5s ease;
+            z-index: 90;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .mobile-nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: width 0.3s ease;
+        }
+
+        .mobile-nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .candidate-card {
+                max-width: 100%;
+            }
+
+            .vision-mission {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                height: auto;
+                padding: 8rem 1rem 4rem;
+            }
+
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .programs {
+                grid-template-columns: 1fr;
+            }
+
+            .slogan {
+                padding: 5rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .candidate-info {
+                padding: 1.5rem;
+            }
+
+            .candidate-name {
+                font-size: 1.5rem;
+            }
+
+            .vision-mission {
+                padding: 1.5rem;
+            }
+
+            .mission-list li {
+                font-size: 1rem;
+                padding-left: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-small">
+                <span style="color: var(--neon-blue)">MPK</span> MAN 6
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Beranda</a>
+                <a href="#candidates" class="nav-link">Paslon</a>
+                <a href="#program" class="nav-link">Program</a>
+                <a href="#vision" class="nav-link">Visi Misi</a>
+                <a href="#slogan" class="nav-link">Slogan</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-nav-links">
+            <a href="#home" class="mobile-nav-link">Beranda</a>
+            <a href="#candidates" class="mobile-nav-link">Paslon</a>
+            <a href="#program" class="mobile-nav-link">Program</a>
+            <a href="#vision" class="mobile-nav-link">Visi Misi</a>
+            <a href="#slogan" class="mobile-nav-link">Slogan</a>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="home">
+        <div class="logo floating">
+            <i class="fas fa-vote-yea"></i>
+        </div>
+        <div class="header-text">
+            <h1>MPK MAN 6 JAKARTA</h1>
+            <div class="typewriter" id="typewriter"></div>
+        </div>
+        <a href="#candidates" class="cta-button">Kenali Paslon Kami</a>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Candidates Section -->
+        <section id="candidates">
+            <h2 class="section-title">Paslon 2</h2>
+            <div class="candidates">
+                <!-- Candidate 1 -->
+                <div class="candidate-card">
+                    <div class="candidate-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');">
+                    </div>
+                    <div class="candidate-info">
+                        <h3 class="candidate-name">Zindan Prastya</h3>
+                        <span class="candidate-position">Calon Ketua MPK</span>
+                        <span class="candidate-class">XI-6</span>
+                        <p>Pemimpin visioner dengan komitmen kuat untuk transparansi dan akuntabilitas di MPK MAN 6 Jakarta.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Candidate 2 -->
+                <div class="candidate-card">
+                    <div class="candidate-image" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');">
+                    </div>
+                    <div class="candidate-info">
+                        <h3 class="candidate-name">Nabilah Zahra Safitri</h3>
+                        <span class="candidate-position">Calon Wakil Ketua MPK</span>
+                        <span class="candidate-class">XI-2</span>
+                        <p>Inovator muda dengan semangat kolaborasi untuk mewadahi aspirasi seluruh siswa MAN 6 Jakarta.</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Program Section -->
+        <section id="program">
+            <h2 class="section-title">Program Kerja</h2>
+            <div class="programs">
+                <div class="program-card">
+                    <div class="program-number">1</div>
+                    <h3 class="program-title">Musyawarah Besar</h3>
+                    <p>Musyawarah Besar secara bertahap untuk memaparkan hasil program kerja MPK serta membuka pos aspirasi dari siswa/i terhadap isu yang terbarukan.</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 75%"></div>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-number">2</div>
+                    <h3 class="program-title">Akademi MPK</h3>
+                    <p>Memberikan materi dan pengembangan kemampuan (skill) seperti pembinaan sikap, public speaking, leadership dll.</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 60%"></div>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-number">3</div>
+                    <h3 class="program-title">Rapat Terbuka</h3>
+                    <p>Rapat terbuka untuk OSIS dan MPK serta ekstrakurikuler membahas program kerja dan permasalahan dari semua organisasi.</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 50%"></div>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-number">4</div>
+                    <h3 class="program-title">Pembinaan Karakter</h3>
+                    <p>Pembinaan dan penegakan Karakter Berbasis Pancasila kepada OSIS berupa sanksi yang bersifat evaluasi mendalam.</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 40%"></div>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-number">5</div>
+                    <h3 class="program-title">MPK News</h3>
+                    <p>Membuat "MPK News" di media sosial sebagai konten informasi tentang MPK, peraturan sekolah, prestasi siswa/i, dan isu-isu humaniora.</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 30%"></div>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-number">6</div>
+                    <h3 class="program-title">Pengelolaan Sampah</h3>
+                    <p>Pengelolaan sampah organik berupa eko enzim dan pembiakan maggot untuk lingkungan sekolah yang lebih hijau.</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 20%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Vision Mission Section -->
+        <section id="vision">
+            <h2 class="section-title">Visi & Misi</h2>
+            <div class="vision-mission">
+                <div class="vision-box">
+                    <h3>Visi</h3>
+                    <p>Menjadikan MPK MAN 6 sebagai lembaga legislatif siswa dengan berlandaskan jiwa madrasah yang memiliki sistem akuntabilitas, transparansi, aspirator dan komunikatif yang dilandasi dengan penguatan iman dan taqwa kepada Allah SWT sesuai ajaran Ahlusunnah Wal jamaah dan didukung oleh IPTEK yang unggul.</p>
+                </div>
+                <div class="mission-box">
+                    <h3>Misi</h3>
+                    <ul class="mission-list">
+                        <li>Membentuk MPK yang profesional, kreatif dan aktif melalui pelatihan leadership</li>
+                        <li>Mengutamakan Pancasila sebagai landasan dari segala aspek kegiatan organisasi di lingkungan sekolah</li>
+                        <li>Mempublikasikan kegiatan dan prestasi sekolah secara konsisten dan efektif</li>
+                        <li>Mengoptimalisasikan peran pengawasan terhadap OSIS MAN 6 Jakarta beserta siswa/i MAN 6 Jakarta</li>
+                        <li>Membangun integrasi hubungan kinerja antara MPK dan OSIS serta ekstrakurikuler dengan mengedepankan asas kekeluargaan</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slogan Section -->
+        <section id="slogan" class="slogan">
+            <h2>COLLABORATION</h2>
+            <p>"Semua milik bersama, semua punya andil yang sama"</p>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">MPK MAN 6 JAKARTA</div>
+        <p class="footer-text">Majelis Perwakilan Kelas - Wadah Aspirasi Siswa MAN 6 Jakarta</p>
+        <div class="footer-links">
+            <a href="#" class="footer-link"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#" class="footer-link"><i class="fab fa-twitter"></i> Twitter</a>
+            <a href="#" class="footer-link"><i class="fab fa-youtube"></i> YouTube</a>
+            <a href="#" class="footer-link"><i class="fab fa-tiktok"></i> TikTok</a>
+        </div>
+        <p class="copyright">© 2023 Paslon 2 - Zindan Prastya & Nabilah Zahra Safitri. All Rights Reserved.</p>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize particles.js
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 100,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#00f2ff"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 2,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#00f2ff",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": true,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "grab"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 140,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // Typewriter Effect
+        const typewriterText = "Paslon 2 - COLLABORATION";
+        const typewriterElement = document.getElementById('typewriter');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < typewriterText.length) {
+                typewriterElement.innerHTML += typewriterText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            } else {
+                typewriterElement.style.borderRight = 'none';
+            }
+        }
+
+        // Start typing effect
+        setTimeout(typeWriter, 1000);
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mobileMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Scroll Animation
+        const sections = document.querySelectorAll('section');
+
+        function checkScroll() {
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (sectionTop < windowHeight * 0.75) {
+                    section.classList.add('active');
+                }
+            });
+        }
+
+        // Initialize scroll check
+        window.addEventListener('load', checkScroll);
+        window.addEventListener('scroll', checkScroll);
+
+        // Animate progress bars on scroll
+        const progressBars = document.querySelectorAll('.progress-bar');
+
+        function animateProgressBars() {
+            progressBars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 300);
+            });
+        }
+
+        // Intersection Observer for progress bars
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateProgressBars();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.programs').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 3D hover effect for candidate cards
+        document.querySelectorAll('.candidate-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+                card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'none';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transition = 'all 0.5s ease';
+                card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
